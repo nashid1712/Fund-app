@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fund Note</title>
+<link rel="stylesheet" href="fund note.css">
+
+</head>
+<body>
+
+<div id="homePage">
+  <div class="header">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><h1>📒 Fund Note</h1><p>Your Fund, Your Account</p></div>
+      <button onclick="openManage()" style="background:#fff;color:#16a34a;border:none;padding:8px 12px;border-radius:20px;font-weight:800">+ Add Person</button>
+    </div>
+  </div>
+  <div class="topStats">
+    <div class="stat"><small>Total Balance</small><b id="totalBal">₹0</b></div>
+    <div class="stat"><small>Total People</small><b id="totalCount">0</b></div>
+  </div>
+  <div class="card">
+    <div class="topRow"><b>All People</b><span id="countLabel"></span></div>
+    <input id="searchBox" class="search" placeholder="🔍 Search Name OR Number..." oninput="renderHome()">
+    <div id="studentList"></div>
+  </div>
+</div>
+
+<div id="managePage" class="hidden">
+  <button class="btn btnLight" onclick="showHome()" style="width:auto;padding:10px 16px">← Back</button>
+  <h2 style="margin:12px 0 4px">Manage People</h2>
+  <div class="card">
+    <input id="newName" class="inp" placeholder="Enter Name">
+    <input id="newNumber" class="inp" type="number" placeholder="Enter Number">
+    <button class="btn btnG" onclick="addStudent()">+ Add Person</button>
+  </div>
+  <div class="card"><b>People List</b><div id="manageList"></div></div>
+</div>
+
+<div id="detailPage" class="hidden">
+  <button class="btn btnLight" onclick="showHome()" style="width:auto;padding:10px 16px">← Back</button>
+  <div class="card" style="margin-top:12px;text-align:center;background:#0f172a;color:#fff">
+    <div id="detailName" style="font-size:22px;font-weight:800"></div>
+    <div id="detailNumber" class="small" style="color:#cbd5e1"></div>
+    <div style="font-size:13px;margin-top:10px;color:#cbd5e1">Fund Balance</div>
+    <div style="font-size:36px;font-weight:800" id="dBal">₹0</div>
+    <div style="font-size:11px;color:#94a3b8;margin-top:8px" id="fundNote"></div>
+  </div>
+  <div class="card">
+    <b>Add Transaction</b>
+    <input id="amount" class="inp" type="number" placeholder="Enter Amount">
+    <select id="type" class="inp">
+      <option value="in">🟢 Deposit + / Fundil Itt</option>
+      <option value="out">🔴 Withdraw - / Fundil Ninnu Koduthu</option>
+    </select>
+    <input id="note" class="inp" placeholder="Note (Optional)">
+    <button class="btn btnG" onclick="addTx()">+ Add Amount</button>
+  </div>
+  <div class="card"><b>History / All Transactions</b><div id="detailList"></div></div>
+</div>
+<script src="fund note.js"></script>
+</body>
+</html>
